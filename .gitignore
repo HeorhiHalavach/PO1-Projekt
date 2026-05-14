@@ -1,0 +1,11 @@
+
+*.exe
+student_assistant
+
+*.o
+
+.idea/
+.vscode/
+*.swp
+
+events.csv
