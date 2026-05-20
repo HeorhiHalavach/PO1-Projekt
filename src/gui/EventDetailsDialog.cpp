@@ -1,7 +1,8 @@
 #include "EventDetailsDialog.h"
+#include <wx/valnum.h>
 
 EventDetailsDialog::EventDetailsDialog(wxWindow* parent, Event* ev)
-    : wxDialog(parent, wxID_ANY, "Karta wydarzenia", wxDefaultPosition, wxSize(400, 300)) {
+    : wxDialog(parent, wxID_ANY, "Karta wydarzenia", wxDefaultPosition, wxSize(400, 380)) {
 
     wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
 
@@ -19,7 +20,7 @@ EventDetailsDialog::EventDetailsDialog(wxWindow* parent, Event* ev)
 
     mainSizer->Add(new wxStaticLine(this), 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 15);
 
-    wxFlexGridSizer* gridSizer = new wxFlexGridSizer(2, 2, 10, 20);
+    wxFlexGridSizer* gridSizer = new wxFlexGridSizer(0, 2, 10, 20);
 
     std::string type = ev->GetEventType();
     if (type == "Wyklad") {
@@ -52,6 +53,36 @@ EventDetailsDialog::EventDetailsDialog(wxWindow* parent, Event* ev)
         gridSizer->Add(new wxStaticText(this, wxID_ANY, e->GetTerminOddania()), 1, wxEXPAND);
         gridSizer->Add(new wxStaticText(this, wxID_ANY, "Przedmiot:"), 0, wxALIGN_RIGHT);
         gridSizer->Add(new wxStaticText(this, wxID_ANY, e->GetPrzedmiot()), 1, wxEXPAND);
+    }
+
+    gridSizer->Add(new wxStaticText(this, wxID_ANY, "Status:"), 0, wxALIGN_RIGHT);
+
+    wxString statusText = ev->IsDone() ? "Zakonczone" : "W trakcie";
+    wxStaticText* lblStatus = new wxStaticText(this, wxID_ANY, statusText);
+
+    if (ev->IsDone()) {
+        double gradeVal;
+        if (!ev->GetGrade().empty() && wxString(ev->GetGrade()).ToDouble(&gradeVal) && gradeVal < 3.0) {
+            lblStatus->SetForegroundColour(wxColour(220, 53, 69));
+            wxFont statusFont = lblStatus->GetFont();
+            statusFont.MakeBold();
+            lblStatus->SetFont(statusFont);
+        } else {
+            lblStatus->SetForegroundColour(wxColour(40, 167, 69));
+        }
+    } else {
+        lblStatus->SetForegroundColour(wxColour(23, 162, 184));
+    }
+    gridSizer->Add(lblStatus, 1, wxEXPAND);
+
+    if (ev->IsDone() && !ev->GetGrade().empty()) {
+        gridSizer->Add(new wxStaticText(this, wxID_ANY, "Ocena:"), 0, wxALIGN_RIGHT);
+        wxStaticText* lblGrade = new wxStaticText(this, wxID_ANY, ev->GetGrade());
+        lblGrade->SetForegroundColour(wxColour(45, 62, 80));
+        wxFont gradeFont = lblGrade->GetFont();
+        gradeFont.MakeBold();
+        lblGrade->SetFont(gradeFont);
+        gridSizer->Add(lblGrade, 1, wxEXPAND);
     }
 
     mainSizer->Add(gridSizer, 1, wxALIGN_CENTER | wxALL, 10);

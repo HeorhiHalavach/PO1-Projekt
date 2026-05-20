@@ -1,7 +1,7 @@
 #pragma once
+#include "Events.h"
 #include <vector>
 #include <string>
-#include "Events.h"
 
 class EventManager {
 private:
@@ -17,4 +17,5 @@ public:
     void SaveToFile() const;
     void LoadFromFile();
     void DeleteEvent(size_t index);
+    void SortEventsByDate();
 };
