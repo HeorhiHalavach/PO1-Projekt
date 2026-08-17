@@ -46,7 +46,7 @@ classDiagram
         -string przedmiot
     }
     class EventManager {
-        -vector~Event*~ events
+        -vector~Event~ events
         -string filename
         +AddEvent(Event*)
         +DeleteEvent(size_t)
