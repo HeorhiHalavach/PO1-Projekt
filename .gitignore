@@ -9,3 +9,5 @@ student_assistant
 *.swp
 
 events.csv
+# Сгенерированная документация Doxygen: 140 файлов HTML, собирается командой doxygen Doxyfile
+docs/
